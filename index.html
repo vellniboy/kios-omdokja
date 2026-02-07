@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIOS OM DOKJA | Minecraft Store</title>
+
+<!-- FONT GAMING -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#22c55e;
+  --dark:#020617;
+}
+
+/* ===== BASE ===== */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Orbitron', sans-serif;
+  background:radial-gradient(circle at top,#0f766e,#020617 60%);
+  color:#e5e7eb;
+}
+
+/* ===== HEADER ===== */
+header{
+  padding:36px 20px;
+  text-align:center;
+  background:repeating-linear-gradient(
+    45deg,#16a34a,#16a34a 10px,#15803d 10px,#15803d 20px
+  );
+}
+header h1{
+  margin:0;
+  /* font gaming & lebih hidup */
+  font-family:'Press Start 2P', cursive;
+  font-size:30px;
+  letter-spacing:3px;
+  color:var(--green);
+  text-shadow:
+    0 0 6px var(--green),
+    0 0 14px var(--green),
+    0 0 28px #16a34a;
+}
+header p{margin-top:10px;font-size:13px}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:center;gap:12px;
+  background:var(--dark);
+  padding:12px;border-bottom:2px solid var(--green);
+}
+nav button{
+  font-family:'Orbitron',sans-serif;
+  background:#020617;
+  border:2px solid var(--green);
+  color:var(--green);
+  padding:10px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+nav button:hover{
+  background:var(--green);
+  color:black;
+}
+
+/* ===== SECTION ===== */
+section{display:none;padding:24px}
+section.active{display:block}
+
+/* ===== STORE ===== */
+.store{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:linear-gradient(160deg,#020617,#022c22);
+  border:2px solid var(--green);
+  border-radius:16px;
+  padding:14px;
+}
+.card img{
+  width:100%;height:160px;
+  object-fit:cover;border-radius:12px;
+}
+.card h3{color:var(--green);margin:10px 0 6px}
+.card button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#22c55e,#4ade80);
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ===== CART ===== */
+.cart{
+  background:#020617;
+  border:2px solid var(--green);
+  border-radius:16px;
+  padding:16px;
+  margin-top:20px;
+}
+.cart h3{margin-top:0;color:var(--green)}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin:8px 0;
+  font-size:13px;
+}
+.cart-item button{
+  background:red;
+  border:none;
+  color:white;
+  padding:2px 8px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.checkout{
+  margin-top:12px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:var(--green);
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:18px;
+  background:#020617;
+  border-top:2px solid var(--green);
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>KIOS OM DOKJA</h1>
+  <p>Minecraft Skin • Server Setup • Discord Ready</p>
+</header>
+
+<nav>
+  <button onclick="openMenu('home')">🏠 BERANDA</button>
+  <button onclick="openMenu('shop')">🛒 BELANJA</button>
+</nav>
+
+<section id="home" class="active">
+  <h2>🔥 Selamat Datang</h2>
+  <p>
+    Toko Minecraft bertema gaming neon.
+    Tambahkan produk ke keranjang lalu checkout via WhatsApp.
+  </p>
+</section>
+
+<section id="shop">
+  <h2>🛒 Produk</h2>
+
+  <div class="store">
+    <div class="card">
+      <!-- GANTI LINK INI SESUAI LOKASI GAMBAR -->
+      <!-- Opsi A: path lokal -->
+      <!-- <img src="assets/img/skin-biasa.jpg" alt="Skin Biasa"> -->
+      <!-- Opsi B: RAW GitHub -->
+      <!-- <img src="https://raw.githubusercontent.com/USERNAME/REPO/main/assets/img/skin-biasa.jpg" alt="Skin Biasa"> -->
+      <!-- Contoh sementara, ganti setelah upload -->
+      <img src="assets/img/skin-biasa.jpg" alt="Skin Biasa">
+
+      <h3>Skin Minecraft Biasa</h3>
+      <p>Rp10.000</p>
+      <button onclick="addCart('Skin Biasa',10000)">Tambah</button>
+    </div>
+
+    <div class="card">
+      <!-- GANTI LINK INI SESUAI LOKASI GAMBAR -->
+      <!-- Opsi A: path lokal -->
+      <!-- <img src="assets/img/skin-impossible.jpg" alt="Skin Impossible"> -->
+      <!-- Opsi B: RAW GitHub -->
+      <!-- <img src="https://raw.githubusercontent.com/USERNAME/REPO/main/assets/img/skin-impossible.jpg" alt="Skin Impossible"> -->
+      <!-- Contoh sementara -->
+      <img src="assets/img/skin-impossible.jpg" alt="Skin Impossible">
+
+      <h3>Skin Minecraft Impossible</h3>
+      <p>Rp25.000</p>
+      <button onclick="addCart('Skin Impossible',25000)">Tambah</button>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png" alt="Server Minecraft">
+      <h3>Setup Server Minecraft</h3>
+      <p>Rp20.000</p>
+      <button onclick="addCart('Server Minecraft',20000)">Tambah</button>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Discord_logo.svg" alt="Server Discord">
+      <h3>Setup Server Discord</h3>
+      <p>Rp30.000</p>
+      <button onclick="addCart('Server Discord',30000)">Tambah</button>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div class="cart">
+    <h3>🛒 Keranjang</h3>
+    <div id="cartItems"></div>
+    <p><b>Total: Rp<span id="total">0</span></b></p>
+    <button class="checkout" onclick="checkout()">Checkout WhatsApp</button>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 KIOS OM DOKJA • Minecraft Store
+</footer>
+
+<script>
+let cart=[];
+function openMenu(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function addCart(name,price){
+  cart.push({name,price});
+  renderCart();
+}
+
+function removeCart(i){
+  cart.splice(i,1);
+  renderCart();
+}
+
+function renderCart(){
+  let html="",total=0;
+  cart.forEach((c,i)=>{
+    total+=c.price;
+    html+=`
+      <div class="cart-item">
+        ${c.name} - Rp${c.price}
+        <button onclick="removeCart(${i})">x</button>
+      </div>`;
+  });
+  document.getElementById("cartItems").innerHTML=html;
+  document.getElementById("total").innerText=total;
+}
+
+function checkout(){
+  if(cart.length===0) return alert("Keranjang kosong!");
+  let text="Halo KIOS OM DOKJA,%0ASaya mau order:%0A";
+  cart.forEach(c=>{
+    text+=`- ${c.name} (Rp${c.price})%0A`;
+  });
+  text+=`%0ATotal: Rp${document.getElementById("total").innerText}`;
+  window.open("https://wa.me/6287739753513?text="+text,"_blank");
+}
+</script>
+
+</body>
+        </html>
